@@ -1,3 +1,5 @@
+import { getErrorMessage } from '@/lib/utils'
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
 export interface ChatMessage {
@@ -83,9 +85,9 @@ export function streamChat(
       }
 
       callbacks.onDone()
-    } catch (err: any) {
-      if (err?.name === 'AbortError') return // user cancelled — not an error
-      callbacks.onError(err?.message ?? 'Unknown error')
+    } catch (err) {
+      if (controller.signal.aborted) return // user cancelled — not an error
+      callbacks.onError(getErrorMessage(err, 'Unknown error'))
     }
   })()
 

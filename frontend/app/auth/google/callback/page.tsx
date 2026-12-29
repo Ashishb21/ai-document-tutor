@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
+import { getErrorMessage } from "@/lib/utils"
 
-export default function GoogleCallbackPage() {
+function GoogleCallbackContent() {
   const [status, setStatus] = useState<"loading" | "success" | "error">("loading")
   const [message, setMessage] = useState("")
   const router = useRouter()
@@ -152,10 +153,10 @@ export default function GoogleCallbackPage() {
           try {
             userInfo = JSON.parse(decodedCookie)
             console.log("Parsed user info:", userInfo) // Debug log
-          } catch (jsonError: any) {
+          } catch (jsonError) {
             console.error("JSON parse error:", jsonError)
             console.error("Attempted to parse:", decodedCookie)
-            throw new Error(`Failed to parse user data as JSON: ${jsonError.message || 'Unknown JSON error'}`)
+            throw new Error(`Failed to parse user data as JSON: ${getErrorMessage(jsonError, 'Unknown JSON error')}`)
           }
           
           if (!userInfo.id || !userInfo.email) {
@@ -190,15 +191,15 @@ export default function GoogleCallbackPage() {
             window.location.replace("/dashboard")
           }, 100)
 
-        } catch (parseError: any) {
+        } catch (parseError) {
           console.error("Parse error details:", parseError)
-          throw new Error(`Failed to parse authentication data: ${parseError.message || 'Unknown parse error'}`)
+          throw new Error(`Failed to parse authentication data: ${getErrorMessage(parseError, 'Unknown parse error')}`)
         }
 
-      } catch (error: any) {
+      } catch (error) {
         console.error("Google OAuth callback error:", error)
         setStatus("error")
-        setMessage(error.message || "Authentication failed")
+        setMessage(getErrorMessage(error, "Authentication failed"))
         
         // Redirect to login page after error
         setTimeout(() => {
@@ -271,5 +272,17 @@ export default function GoogleCallbackPage() {
         )}
       </div>
     </div>
+  )
+}
+
+export default function GoogleCallbackPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-gray-50">Loading...</div>
+      }
+    >
+      <GoogleCallbackContent />
+    </Suspense>
   )
 }

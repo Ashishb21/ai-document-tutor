@@ -26,11 +26,11 @@ export interface DocumentUploadResponse {
 export interface APIResponse {
   success: boolean;
   message: string;
-  data?: any;
+  data?: unknown;
 }
 
 // Generic API request function with auth
-async function authenticatedRequest<T = any>(
+async function authenticatedRequest<T = unknown>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {

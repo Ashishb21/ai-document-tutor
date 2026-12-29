@@ -20,7 +20,7 @@ const PDFViewerClient = dynamic(
 
 interface PDFViewerProps {
   file: File | string | null
-  onLoadSuccess?: (pdf: any) => void
+  onLoadSuccess?: (pdf: { numPages: number }) => void
   onLoadError?: (error: Error) => void
   scrollToPage?: number
   onToggleThumbnails?: () => void
