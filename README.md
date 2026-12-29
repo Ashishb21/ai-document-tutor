@@ -46,8 +46,8 @@ Sign in, upload a PDF, ask the AI tutor a question, and browse page thumbnails. 
 
 1. **Clone and navigate to the project:**
    ```bash
-   git clone https://github.com/Ashishb21/boilerplateApp.git
-   cd boilerplateApp
+   git clone https://github.com/Ashishb21/ai-document-tutor.git
+   cd ai-document-tutor
    ```
 
 2. **Create the environment files** and fill in your own values:
