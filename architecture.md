@@ -1,8 +1,8 @@
-# MyNewApp Architecture Documentation
+# AI Document Tutor Architecture Documentation
 
 ## Overview
 
-MyNewApp is a full-stack web application built with a modern tech stack featuring a Next.js frontend and FastAPI backend. The application provides user authentication, subscription management, credit systems, and payment processing capabilities.
+AI Document Tutor is a full-stack web application built with a modern tech stack featuring a Next.js frontend and FastAPI backend. The application provides user authentication, subscription management, credit systems, and payment processing capabilities.
 
 ## Architecture Diagram
 
@@ -150,7 +150,7 @@ MyNewApp is a full-stack web application built with a modern tech stack featurin
 ## Project Structure
 
 ```
-mynewApp1/
+ai-document-tutor/
 ├── frontend/                    # Next.js frontend application
 │   ├── app/                    # Next.js App Router pages
 │   │   ├── auth/              # Authentication pages

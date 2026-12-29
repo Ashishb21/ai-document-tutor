@@ -1,4 +1,4 @@
-# MyNewApp - AI Document Tutor Boilerplate
+# AI Document Tutor
 
 A full-stack boilerplate with authentication, PDF uploads, a local AI tutor chat, subscriptions, and credit tracking.
 
@@ -242,7 +242,7 @@ Local development only:
 ## Project Structure
 
 ```
-mynewApp1/
+ai-document-tutor/
 ├── frontend/           # Next.js frontend
 │   ├── app/           # App router pages
 │   ├── components/    # React components

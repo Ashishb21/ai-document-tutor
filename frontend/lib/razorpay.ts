@@ -111,7 +111,7 @@ export class RazorpayManager {
     orderId,
     amount,
     currency = 'INR',
-    name = 'Your App',
+    name = 'AI Document Tutor',
     description,
     userDetails,
     razorpayKeyId,

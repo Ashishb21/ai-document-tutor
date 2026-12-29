@@ -11,7 +11,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="MyNewApp Backend", 
+    title="AI Document Tutor Backend", 
     version="1.0.0",
     description="Authentication and Subscription Management API"
 )
@@ -45,7 +45,7 @@ async def http_exception_handler(request, exc):
 @app.get("/")
 async def root():
     return {
-        "message": "MyNewApp Backend API", 
+        "message": "AI Document Tutor Backend API", 
         "version": "1.0.0",
         "docs": "/docs",
         "status": "running"
@@ -77,7 +77,7 @@ async def health_check():
 @app.on_event("startup")
 async def startup_event():
     """Application startup event"""
-    logger.info("Starting MyNewApp Backend...")
+    logger.info("Starting AI Document Tutor Backend...")
     try:
         from redis_client import get_async_redis_client
         redis = await get_async_redis_client()
@@ -89,7 +89,7 @@ async def startup_event():
 @app.on_event("shutdown")
 async def shutdown_event():
     """Application shutdown event"""
-    logger.info("Shutting down MyNewApp Backend...")
+    logger.info("Shutting down AI Document Tutor Backend...")
     await close_redis_connections()
     logger.info("✅ Redis connections closed")
 

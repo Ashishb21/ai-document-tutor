@@ -98,7 +98,7 @@ function PaymentPageContent() {
         orderId: orderResponse.order_id,
         amount: orderResponse.amount * 100, // Convert to paise
         currency: orderResponse.currency,
-        name: 'Your App Pro Plan',
+        name: 'AI Document Tutor Pro Plan',
         description: `Pro Plan - ${planDetails.billingCycle} billing`,
         userDetails: {
           name: formData.name,
