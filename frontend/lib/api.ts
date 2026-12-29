@@ -3,7 +3,7 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
 // API Response types
-interface APIResponse<T = any> {
+interface APIResponse<T = unknown> {
   success: boolean;
   message: string;
   data?: T;
@@ -38,7 +38,7 @@ interface LoginData {
 }
 
 // Generic API fetch function
-async function apiRequest<T = any>(
+async function apiRequest<T = unknown>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {

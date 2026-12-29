@@ -79,13 +79,13 @@ export class RazorpayManager {
     return this.scriptPromise
   }
 
-  async openCheckout(options: Omit<RazorpayOptions, 'key'> & { key?: string }): Promise<RazorpayResponse> {
+  async openCheckout(options: Omit<RazorpayOptions, 'key' | 'handler'> & { key?: string }): Promise<RazorpayResponse> {
     await this.loadScript()
 
     return new Promise((resolve, reject) => {
       const razorpayOptions: RazorpayOptions = {
-        key: options.key || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '',
         ...options,
+        key: options.key || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '',
         handler: (response: RazorpayResponse) => {
           resolve(response)
         },
@@ -111,7 +111,7 @@ export class RazorpayManager {
     orderId,
     amount,
     currency = 'INR',
-    name = 'Your App',
+    name = 'AI Document Tutor',
     description,
     userDetails,
     razorpayKeyId,

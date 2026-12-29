@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 interface FileUploadProps {
   onFileUpload: (file: File) => void
   onUploadProgress?: (progress: number) => void
-  onUploadComplete?: (response: any) => void
+  onUploadComplete?: (response: unknown) => void
   onUploadError?: (error: string) => void
   isUploading?: boolean
   uploadProgress?: number

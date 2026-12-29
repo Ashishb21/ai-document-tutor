@@ -24,7 +24,7 @@ if (typeof window !== 'undefined') {
 
 interface PDFViewerClientProps {
   file: File | string | null
-  onLoadSuccess?: (pdf: any) => void
+  onLoadSuccess?: (pdf: { numPages: number }) => void
   onLoadError?: (error: Error) => void
   scrollToPage?: number
   onToggleThumbnails?: () => void

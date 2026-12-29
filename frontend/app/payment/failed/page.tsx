@@ -99,7 +99,7 @@ function PaymentFailedContent() {
           </div>
           <h1 className="text-3xl font-bold text-red-600 mb-2">Payment Failed</h1>
           <p className="text-muted-foreground">
-            Don't worry, your subscription attempt was not processed and no charges were made.
+            Don&apos;t worry, your subscription attempt was not processed and no charges were made.
           </p>
         </div>
 

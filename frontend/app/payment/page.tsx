@@ -9,6 +9,7 @@ import { PlanSummary } from "@/components/payment/PlanSummary"
 import { PaymentForm } from "@/components/payment/PaymentForm"
 import { paymentAPI } from "@/lib/payment-api"
 import { razorpayManager } from "@/lib/razorpay"
+import { getErrorMessage } from "@/lib/utils"
 
 interface PlanDetails {
   name: string
@@ -97,7 +98,7 @@ function PaymentPageContent() {
         orderId: orderResponse.order_id,
         amount: orderResponse.amount * 100, // Convert to paise
         currency: orderResponse.currency,
-        name: 'Your App Pro Plan',
+        name: 'AI Document Tutor Pro Plan',
         description: `Pro Plan - ${planDetails.billingCycle} billing`,
         userDetails: {
           name: formData.name,
@@ -121,12 +122,13 @@ function PaymentPageContent() {
         throw new Error('Payment verification failed')
       }
 
-    } catch (error: any) {
+    } catch (error) {
       console.error('Payment error:', error)
-      if (error.message === 'Payment cancelled by user') {
+      const message = getErrorMessage(error, 'Payment failed. Please try again.')
+      if (message === 'Payment cancelled by user') {
         setError('Payment was cancelled. You can try again when ready.')
       } else {
-        setError(error.message || 'Payment failed. Please try again.')
+        setError(message)
       }
     } finally {
       setLoading(false)

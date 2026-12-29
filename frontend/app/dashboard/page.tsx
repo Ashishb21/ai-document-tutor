@@ -28,8 +28,6 @@ const PDFThumbnails = dynamic(
   }
 )
 
-export const iframeHeight = "800px"
-export const description = "A sidebar with a header and a search form."
 
 interface Message {
   role: "user" | "assistant"

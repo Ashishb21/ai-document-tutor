@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useAuth } from "@/lib/auth-context"
+import { getErrorMessage } from "@/lib/utils"
 import * as z from "zod"
 
 import { Button } from "@/components/ui/button"
@@ -66,9 +67,9 @@ export default function RegisterPage() {
       } else {
         setError("Registration failed. Please check your information and try again.")
       }
-    } catch (error: any) {
+    } catch (error) {
       // Extract error message from API response
-      const errorMessage = error?.message || "Registration failed. Please try again."
+      const errorMessage = getErrorMessage(error, "Registration failed. Please try again.")
       setError(errorMessage)
       console.error("Registration error:", error)
     } finally {
@@ -82,7 +83,7 @@ export default function RegisterPage() {
     
     try {
       await googleLogin()
-    } catch (error: any) {
+    } catch (error) {
       setError("Google signup failed. Please try again.")
       console.error("Google signup error:", error)
       setIsLoading(false)

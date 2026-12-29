@@ -13,7 +13,7 @@ export interface CreateOrderResponse {
   amount: number
   currency: string
   key_id: string
-  order: any
+  order: Record<string, unknown>
 }
 
 export interface VerifyPaymentRequest {
@@ -86,7 +86,7 @@ class PaymentAPI {
     })
   }
 
-  async getOrder(orderId: string): Promise<any> {
+  async getOrder(orderId: string): Promise<unknown> {
     return this.makeRequest(`/api/payments/orders/${orderId}`)
   }
 
@@ -100,7 +100,7 @@ class PaymentAPI {
     return this.makeRequest<CreateOrderResponse>('/api/payments/test-order')
   }
 
-  async checkHealth(): Promise<any> {
+  async checkHealth(): Promise<unknown> {
     return this.makeRequest('/api/payments/health')
   }
 }

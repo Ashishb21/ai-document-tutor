@@ -54,7 +54,7 @@ export function PlanSummary({ plan }: PlanSummaryProps) {
         <Separator />
         
         <div>
-          <h4 className="font-medium mb-3">What's included:</h4>
+          <h4 className="font-medium mb-3">What&apos;s included:</h4>
           <ul className="space-y-2">
             {plan.features.map((feature, index) => (
               <li key={index} className="flex items-start gap-2">

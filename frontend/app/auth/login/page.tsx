@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useAuth } from "@/lib/auth-context"
+import { getErrorMessage } from "@/lib/utils"
 import * as z from "zod"
 
 import { Button } from "@/components/ui/button"
@@ -20,7 +21,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address" }),
   password: z.string().min(6, { message: "Password must be at least 6 characters" }),
-  rememberMe: z.boolean().default(false),
+  rememberMe: z.boolean(),
 })
 
 type LoginForm = z.infer<typeof loginSchema>
@@ -51,9 +52,9 @@ export default function LoginPage() {
       } else {
         setError("Invalid email or password. Please check your credentials and try again.")
       }
-    } catch (error: any) {
+    } catch (error) {
       // Extract error message from API response
-      const errorMessage = error?.message || "Login failed. Please try again."
+      const errorMessage = getErrorMessage(error, "Login failed. Please try again.")
       setError(errorMessage)
       console.error("Login error:", error)
     } finally {
@@ -67,7 +68,7 @@ export default function LoginPage() {
     
     try {
       await googleLogin()
-    } catch (error: any) {
+    } catch (error) {
       setError("Google login failed. Please try again.")
       console.error("Google login error:", error)
       setIsLoading(false)
